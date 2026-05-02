@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servilimpex – Limpieza Profesional en CDMX</title>
+  <meta name="description" content="Más de 15 años ofreciendo servicios de limpieza profesional para oficinas, condominios y empresas en la Ciudad de México. Empresa certificada REPSE." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ───────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:       #1a355f;
+      --navy-dark:  #0f2040;
+      --gold:       #ffc100;
+      --gold-dark:  #e6ac00;
+      --white:      #ffffff;
+      --gray-50:    #f8fafc;
+      --gray-100:   #f1f5f9;
+      --gray-200:   #e2e8f0;
+      --gray-600:   #475569;
+      --gray-800:   #1e293b;
+      --font-head:  'Poppins', sans-serif;
+      --font-body:  'Open Sans', sans-serif;
+      --radius:     8px;
+      --radius-lg:  16px;
+      --shadow-sm:  0 1px 3px rgba(0,0,0,.1);
+      --shadow-md:  0 4px 16px rgba(0,0,0,.12);
+      --shadow-lg:  0 10px 40px rgba(0,0,0,.15);
+      --transition: 0.25s ease;
+      --max-w:      1200px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--gray-800);
+      background: var(--white);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a  { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* ─── Typography ─────────────────────────────────────────────────────────── */
+    h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.25; }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 800; }
+    h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 700; }
+    h3 { font-size: 1.2rem; font-weight: 600; }
+
+    /* ─── Layout Helpers ─────────────────────────────────────────────────────── */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+    .section { padding: 80px 0; }
+    .section--alt { background: var(--gray-50); }
+    .section-label {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 12px;
+    }
+    .section-title { color: var(--navy); margin-bottom: 16px; }
+    .section-sub { color: var(--gray-600); font-size: 1.05rem; max-width: 600px; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      margin-top: 48px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 48px;
+      align-items: center;
+    }
+
+    /* ─── Buttons ─────────────────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: .95rem;
+      transition: var(--transition);
+      border: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border-color: var(--gold);
+    }
+    .btn-primary:hover { background: var(--gold-dark); border-color: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,193,0,.35); }
+    .btn-outline {
+      background: transparent;
+      color: oklch(97% 0.005 250);
+      border-color: oklch(97% 0.005 250 / 0.55);
+    }
+    .btn-outline:hover { background: oklch(97% 0.005 250 / 0.08); border-color: oklch(97% 0.005 250); }
+    .btn-navy {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+    .btn-navy:hover { background: var(--navy-dark); border-color: var(--navy-dark); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    /* ─── Header / Nav ───────────────────────────────────────────────────────── */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy);
+      box-shadow: 0 2px 12px rgba(0,0,0,.2);
+      transition: var(--transition);
+    }
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+    .logo { display: flex; align-items: center; }
+    .logo__img { height: 46px; width: auto; display: block; }
+
+    .nav { display: flex; align-items: center; gap: 4px; }
+    .nav a {
+      padding: 8px 14px;
+      border-radius: 6px;
+      color: rgba(255,255,255,.85);
+      font-size: .9rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .nav a:hover { color: var(--white); background: rgba(255,255,255,.1); }
+
+    .header__cta { display: flex; align-items: center; gap: 12px; }
+    .header__phone { color: var(--gold); font-weight: 600; font-size: .9rem; display: flex; align-items: center; gap: 6px; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: var(--transition); }
+
+    /* ─── Hero ───────────────────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      background: oklch(20% 0.06 250);
+      overflow: hidden;
+    }
+
+    /* Parallax layer — taller than the hero so it has room to travel */
+    .hero__bg {
+      position: absolute;
+      inset: -28% 0;
+      z-index: 0;
+      will-change: transform;
+    }
+    .hero__photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% center;
+      display: block;
+      filter: brightness(.82) saturate(1.06);
+    }
+
+    /* Directional overlay: dark left for text legibility, opens right for the photo */
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(105deg,
+          oklch(20% 0.06 250 / 0.90) 0%,
+          oklch(20% 0.06 250 / 0.62) 48%,
+          oklch(20% 0.06 250 / 0.18) 100%
+        );
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-top: clamp(72px, 10vw, 128px);
+      padding-bottom: clamp(72px, 10vw, 128px);
+    }
+
+    .hero__left {
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: oklch(78% 0.17 75 / 0.12);
+      border: 1px solid oklch(78% 0.17 75 / 0.35);
+      border-radius: 50px;
+      padding: 6px 16px;
+      color: oklch(78% 0.17 75);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      width: fit-content;
+    }
+    .hero__title {
+      color: oklch(97% 0.005 250);
+      margin-bottom: 20px;
+      max-width: 540px;
+      line-height: 1.15;
+    }
+    .hero__title em {
+      font-style: normal;
+      color: oklch(78% 0.17 75);
+    }
+    .hero__desc {
+      color: oklch(78% 0.015 250);
+      font-size: 1.05rem;
+      max-width: 480px;
+      margin-bottom: 36px;
+      line-height: 1.72;
+    }
+    .hero__actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
+
+    .hero__trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      padding-top: 32px;
+      border-top: 1px solid oklch(97% 0.005 250 / 0.15);
+    }
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: oklch(78% 0.015 250);
+      font-size: .85rem;
+      font-weight: 500;
+    }
+    .trust-pill svg {
+      width: 15px;
+      height: 15px;
+      color: oklch(78% 0.17 75);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 768px) {
+      .hero { min-height: 100svh; align-items: flex-end; }
+      .hero__bg { inset: -12% 0; }
+      .hero__overlay {
+        background: linear-gradient(
+          to bottom,
+          oklch(20% 0.06 250 / 0.35) 0%,
+          oklch(20% 0.06 250 / 0.88) 65%,
+          oklch(20% 0.06 250 / 0.96) 100%
+        );
+      }
+      .hero__content {
+        padding-top: 48px;
+        padding-bottom: 56px;
+      }
+      .hero__left { max-width: 100%; }
+    }
+    @media (max-width: 480px) {
+      .hero__actions { flex-direction: column; }
+      .hero__actions .btn { justify-content: center; }
+    }
+
+    /* ─── Trust Bar ──────────────────────────────────────────────────────────── */
+    .trust-bar {
+      background: var(--gold);
+      padding: 18px 0;
+    }
+    .trust-bar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: var(--navy-dark);
+      font-size: .9rem;
+    }
+    .trust-item svg { width: 20px; height: 20px; color: var(--navy); }
+
+    /* ─── Services ───────────────────────────────────────────────────────────── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 36px 30px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--gold);
+      transform: scaleY(0);
+      transition: transform var(--transition);
+      transform-origin: bottom;
+    }
+    .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); border-color: transparent; }
+    .card:hover::before { transform: scaleY(1); }
+    .card__icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(255,193,0,.12);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .card__icon svg { width: 28px; height: 28px; color: var(--navy); }
+    .card h3 { color: var(--navy); margin-bottom: 10px; }
+    .card p { color: var(--gray-600); font-size: .95rem; margin-bottom: 16px; }
+    .card__tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag {
+      background: var(--gray-100);
+      color: var(--gray-600);
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-size: .75rem;
+      font-weight: 500;
+    }
+
+    /* ─── About ──────────────────────────────────────────────────────────────── */
+    .about__image-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .about__image-wrap img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+    }
+    .repse-badge {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+    .repse-badge__label { font-size: .65rem; color: var(--gray-600); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .repse-badge__value { font-size: .7rem; color: var(--navy); font-weight: 700; margin-top: 2px; font-family: monospace; }
+    .repse-badge__logo { font-family: var(--font-head); font-size: 1rem; font-weight: 800; color: var(--navy); }
+    .repse-badge__logo span { color: var(--gold-dark); }
+
+    .about__content { padding: 20px 0; }
+    .checkmark-list { margin-top: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .checkmark-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--gray-600);
+      font-size: .95rem;
+    }
+    .check-icon {
+      width: 22px;
+      height: 22px;
+      background: rgba(255,193,0,.2);
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .check-icon svg { width: 13px; height: 13px; color: var(--gold-dark); }
+
+    /* ─── Testimonials ───────────────────────────────────────────────────────── */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .testimonial {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-200);
+      transition: var(--transition);
+    }
+    .testimonial:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .stars { display: flex; gap: 4px; margin-bottom: 14px; }
+    .star { width: 16px; height: 16px; color: var(--gold); fill: var(--gold); }
+    .testimonial__text { color: var(--gray-600); font-size: .95rem; line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .testimonial__author { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: .9rem;
+      flex-shrink: 0;
+    }
+    .testimonial__name { font-weight: 600; color: var(--navy); font-size: .9rem; }
+    .testimonial__role { color: var(--gray-600); font-size: .8rem; }
+
+    /* ─── Cotizacion / CTA ────────────────────────────────────────────────────── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 50%, rgba(255,193,0,.08) 0%, transparent 60%);
+    }
+    .cta-section .container { position: relative; z-index: 1; }
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .cta-text { padding: 20px 0; }
+    .cta-text h2 { color: var(--white); margin-bottom: 16px; }
+    .cta-text p { color: rgba(255,255,255,.75); font-size: 1.05rem; margin-bottom: 28px; }
+    .contact-info { display: flex; flex-direction: column; gap: 16px; }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: rgba(255,255,255,.85);
+      font-size: .95rem;
+    }
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,193,0,.15);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-icon svg { width: 20px; height: 20px; color: var(--gold); }
+    .contact-row a { color: rgba(255,255,255,.85); transition: var(--transition); }
+    .contact-row a:hover { color: var(--gold); }
+
+    /* Form */
+    .form-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-lg);
+    }
+    .form-card h3 { color: var(--navy); margin-bottom: 6px; }
+    .form-card p { color: var(--gray-600); font-size: .875rem; margin-bottom: 24px; }
+    .form-group { margin-bottom: 18px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    label {
+      display: block;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+      letter-spacing: .02em;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius);
+      font-size: .9rem;
+      font-family: var(--font-body);
+      color: var(--gray-800);
+      background: var(--white);
+      transition: border-color var(--transition);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--navy); }
+    textarea { resize: vertical; min-height: 90px; }
+    .form-submit { width: 100%; padding: 14px; font-size: 1rem; margin-top: 6px; justify-content: center; }
+
+    /* ─── Footer ─────────────────────────────────────────────────────────────── */
+    .footer {
+      background: var(--navy-dark);
+      color: rgba(255,255,255,.7);
+      padding: 60px 0 0;
+    }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+    }
+    .footer__brand p { margin-top: 14px; font-size: .875rem; line-height: 1.7; max-width: 280px; }
+    .footer__brand .logo { font-size: 1.2rem; }
+    .footer__social { display: flex; gap: 10px; margin-top: 20px; }
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.6);
+      transition: var(--transition);
+      border: 1px solid rgba(255,255,255,.1);
+    }
+    .social-btn:hover { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
+    .social-btn svg { width: 16px; height: 16px; }
+
+    .footer__col h4 { color: var(--white); font-family: var(--font-head); font-size: .9rem; font-weight: 700; margin-bottom: 18px; letter-spacing: .04em; text-transform: uppercase; }
+    .footer__col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer__col a { font-size: .875rem; transition: var(--transition); }
+    .footer__col a:hover { color: var(--gold); }
+
+    .footer__bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: .8rem;
+    }
+
+    /* ─── WhatsApp Fab ────────────────────────────────────────────────────────── */
+    .whatsapp-fab {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 56px;
+      height: 56px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,.45);
+      z-index: 200;
+      transition: var(--transition);
+    }
+    .whatsapp-fab:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,.55); }
+    .whatsapp-fab svg { width: 30px; height: 30px; fill: white; }
+
+    /* ─── Responsive ─────────────────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .cta-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer__grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+    @media (max-width: 768px) {
+      .section { padding: 60px 0; }
+      .nav, .header__phone { display: none; }
+      .hamburger { display: flex; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer__grid { grid-template-columns: 1fr; gap: 28px; }
+      .footer__bottom { flex-direction: column; text-align: center; }
+      .trust-bar__inner { gap: 20px; }
+    }
+    @media (max-width: 480px) {
+      .hero__actions { flex-direction: column; }
+      .hero__actions .btn { justify-content: center; }
+      .cta-grid { gap: 28px; }
+      .form-card { padding: 24px 20px; }
+    }
+
+    /* ─── Mobile Nav Drawer ──────────────────────────────────────────────────── */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(0,0,0,.5);
+    }
+    .mobile-nav.open { display: block; }
+    .mobile-nav__drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 280px;
+      height: 100%;
+      background: var(--navy-dark);
+      padding: 24px;
+      overflow-y: auto;
+    }
+    .mobile-nav__close {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-bottom: 28px;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    .mobile-nav__links { display: flex; flex-direction: column; gap: 4px; }
+    .mobile-nav__links a {
+      padding: 12px 16px;
+      border-radius: 8px;
+      color: rgba(255,255,255,.85);
+      font-weight: 500;
+      transition: var(--transition);
+      font-size: 1rem;
+    }
+    .mobile-nav__links a:hover { background: rgba(255,255,255,.08); color: var(--gold); }
+    .mobile-nav .btn { margin-top: 16px; width: 100%; justify-content: center; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── Header ─────────────────────────────────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="#inicio" class="logo">
+      <img src="logo.png" alt="Servilimpex" class="logo__img" />
+    </a>
+
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#testimoniales">Testimoniales</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="header__cta">
+      <a href="tel:5552820886" class="header__phone">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.64A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.9v2.02z"/></svg>
+        55 5282 0886
+      </a>
+      <a href="#contacto" class="btn btn-primary">Cotización Gratis</a>
+    </div>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true">
+  <div class="mobile-nav__drawer">
+    <button class="mobile-nav__close" id="closeNav" aria-label="Cerrar menú">&#10005;</button>
+    <nav class="mobile-nav__links">
+      <a href="#servicios">Servicios</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#testimoniales">Testimoniales</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a href="tel:5552820886" class="btn btn-outline" style="margin-top:24px; width:100%; justify-content:center; color:#ffc100; border-color:#ffc100;">55 5282 0886</a>
+    <a href="#contacto" class="btn btn-primary" style="margin-top:12px; width:100%; justify-content:center;">Cotización Gratis</a>
+  </div>
+</div>
+
+<!-- ─── Hero ───────────────────────────────────────────────────────────────────── -->
+<section class="hero" id="inicio">
+
+  <div class="hero__bg" id="heroBg" aria-hidden="true">
+    <img
+      class="hero__photo"
+      src="hero.jpg"
+      alt=""
+    />
+  </div>
+  <div class="hero__overlay" aria-hidden="true"></div>
+
+  <div class="container hero__content">
+    <div class="hero__left">
+      <div class="hero__badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Certificados REPSE · Desde 2007
+      </div>
+      <h1 class="hero__title">
+        Tu condominio <em>impecable,</em><br>tu tiempo de vuelta
+      </h1>
+      <p class="hero__desc">
+        Servicios de limpieza profesional para condominios y oficinas en CDMX. Personal verificado, sin contratos forzosos y respuesta en menos de 24 horas.
+      </p>
+      <div class="hero__actions">
+        <a href="#contacto" class="btn btn-primary" style="font-size:1rem; padding:15px 32px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          Solicitar Cotización Gratis
+        </a>
+        <a href="#servicios" class="btn btn-outline" style="font-size:1rem; padding:15px 32px;">
+          Ver Servicios
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="hero__trust">
+        <span class="trust-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          +15 años de experiencia
+        </span>
+        <span class="trust-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          500+ clientes satisfechos
+        </span>
+        <span class="trust-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Empresa REPSE registrada
+        </span>
+        <span class="trust-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Sin contratos forzosos
+        </span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ─── Trust Bar ──────────────────────────────────────────────────────────────── -->
+<div class="trust-bar">
+  <div class="container trust-bar__inner">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Empresa REPSE certificada
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Respuesta en menos de 24h
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      Personal capacitado y de confianza
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      Planes adaptados a tu presupuesto
+    </div>
+  </div>
+</div>
+
+<!-- ─── Services ──────────────────────────────────────────────────────────────── -->
+<section class="section" id="servicios">
+  <div class="container">
+    <span class="section-label">Nuestros Servicios</span>
+    <h2 class="section-title">Soluciones de limpieza para cada necesidad</h2>
+    <p class="section-sub">Ofrecemos servicios especializados y flexibles adaptados al tamaño y tipo de tu espacio.</p>
+
+    <div class="grid-3">
+      <!-- Servicio Comparte -->
+      <div class="card">
+        <div class="card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>Servicio Comparte</h3>
+        <p>Mantenemos tus oficinas en perfecto estado compartiendo personal especializado entre empresas, 2–3 veces por semana. Máxima eficiencia al menor costo.</p>
+        <div class="card__tags">
+          <span class="tag">Oficinas</span>
+          <span class="tag">2–3 veces/semana</span>
+          <span class="tag">Costo optimizado</span>
+        </div>
+      </div>
+
+      <!-- Auxiliar de Limpieza -->
+      <div class="card">
+        <div class="card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Auxiliar de Limpieza</h3>
+        <p>Personal dedicado tiempo completo para condominios. Atención de áreas comunes y privadas con disponibilidad de tiempo completo, medio tiempo o varios días.</p>
+        <div class="card__tags">
+          <span class="tag">Condominios</span>
+          <span class="tag">Tiempo completo</span>
+          <span class="tag">Áreas comunes</span>
+        </div>
+      </div>
+
+      <!-- Clean Outsourcing -->
+      <div class="card">
+        <div class="card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14"/><path d="M4.93 4.93a10 10 0 000 14.14"/></svg>
+        </div>
+        <h3>Clean Outsourcing Solution</h3>
+        <p>¿Tienes tu propio personal de limpieza? Lo absorbemos a beneficio de tu empresa: nomina, IMSS, capacitación y supervisión. Tú te enfocas en tu negocio.</p>
+        <div class="card__tags">
+          <span class="tag">Outsourcing</span>
+          <span class="tag">Empresas</span>
+          <span class="tag">Gestión IMSS</span>
+        </div>
+      </div>
+
+      <!-- Conserjería -->
+      <div class="card">
+        <div class="card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <h3>Conserjería Personalizada</h3>
+        <p>Servicio flexible adaptado a las necesidades específicas de tu condominio o empresa. Horarios, tareas y frecuencia definidos por ti.</p>
+        <div class="card__tags">
+          <span class="tag">Flexible</span>
+          <span class="tag">A la medida</span>
+          <span class="tag">Condominios</span>
+        </div>
+      </div>
+
+      <!-- Limpieza Profunda -->
+      <div class="card">
+        <div class="card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <h3>Limpieza Profunda</h3>
+        <p>Limpieza intensiva con técnicas y productos de alta calidad para espacios que requieren atención especial. Resultados visibles desde el primer servicio.</p>
+        <div class="card__tags">
+          <span class="tag">Alta calidad</span>
+          <span class="tag">Productos premium</span>
+          <span class="tag">Garantizado</span>
+        </div>
+      </div>
+
+      <!-- Consultoría -->
+      <div class="card">
+        <div class="card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <h3>Consultoría en Limpieza</h3>
+        <p>Asesoramos a tu empresa para optimizar procesos de limpieza, selección de productos ecológicos y protocolos de higiene que cuiden el planeta.</p>
+        <div class="card__tags">
+          <span class="tag">Consultoría</span>
+          <span class="tag">Ecológico</span>
+          <span class="tag">Protocolos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── About ──────────────────────────────────────────────────────────────────── -->
+<section class="section section--alt" id="nosotros">
+  <div class="container">
+    <div class="grid-2">
+      <div class="about__image-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=800&q=80&auto=format"
+          alt="Equipo Servilimpex trabajando profesionalmente"
+          loading="lazy"
+        />
+        <div class="repse-badge">
+          <div class="repse-badge__logo">Servil<span>impex</span></div>
+          <div class="repse-badge__label">Certificado</div>
+          <div class="repse-badge__value">REPSE · Desde 2007</div>
+        </div>
+      </div>
+
+      <div class="about__content">
+        <span class="section-label">Quiénes Somos</span>
+        <h2 class="section-title">Más de 15 años cuidando los espacios de México</h2>
+        <p style="color:var(--gray-600); margin-bottom: 20px;">
+          Fundados en 2007, somos una empresa mexicana especializada en servicios de limpieza profesional. Nuestra misión es proporcionar soluciones eficientes y personalizadas que se adapten a las necesidades de cada cliente.
+        </p>
+        <p style="color:var(--gray-600); margin-bottom: 20px; font-style:italic; background: oklch(78% 0.17 75 / 0.08); border: 1px solid oklch(78% 0.17 75 / 0.30); border-radius: 8px; padding: 16px 20px;">
+          "El futuro del planeta nos es desechable" — Nuestro compromiso con el medio ambiente guía cada uno de nuestros servicios.
+        </p>
+
+        <ul class="checkmark-list">
+          <li>
+            <div class="check-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span><strong>Personal capacitado y verificado</strong> — Honestidad y responsabilidad en cada servicio</span>
+          </li>
+          <li>
+            <div class="check-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span><strong>Empresa REPSE registrada</strong> — Folio: B3193264-3208-4470-8AF0-4BF6E41D666F</span>
+          </li>
+          <li>
+            <div class="check-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span><strong>Cumplimiento garantizado</strong> — Puntualidad y entrega en tiempo y forma</span>
+          </li>
+          <li>
+            <div class="check-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span><strong>Productos ecológicos de alta calidad</strong> — Cuidamos tu espacio y el planeta</span>
+          </li>
+          <li>
+            <div class="check-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span><strong>Planes 100% personalizados</strong> — Nos adaptamos a tu empresa o condominio</span>
+          </li>
+        </ul>
+
+        <div style="margin-top:32px; display:flex; gap:16px; flex-wrap:wrap;">
+          <a href="#contacto" class="btn btn-primary">Solicitar Información</a>
+          <a href="tel:5552820886" class="btn btn-navy">55 5282 0886</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Testimonials ──────────────────────────────────────────────────────────── -->
+<section class="section" id="testimoniales">
+  <div class="container">
+    <span class="section-label">Testimoniales</span>
+    <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+    <p class="section-sub">Más de 500 empresas y condominios confían en Servilimpex para mantener sus espacios impecables.</p>
+
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="stars" aria-label="5 estrellas">
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="testimonial__text">"Desde que contratamos los servicios de limpieza de Servilimpex, nuestra oficina siempre está impecable. El personal es muy profesional y puntual. Lo recomiendo ampliamente."</p>
+        <div class="testimonial__author">
+          <div class="avatar">MG</div>
+          <div>
+            <div class="testimonial__name">María G.</div>
+            <div class="testimonial__role">Gerente de Operaciones</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars" aria-label="5 estrellas">
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="testimonial__text">"El servicio de limpieza en nuestro condominio es excelente. Las áreas comunes siempre están limpias y el personal es muy amable y responsable. Totalmente recomendable."</p>
+        <div class="testimonial__author">
+          <div class="avatar">JP</div>
+          <div>
+            <div class="testimonial__name">Juan P.</div>
+            <div class="testimonial__role">Administrador de Condominio</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars" aria-label="5 estrellas">
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="testimonial__text">"Contratar a Servilimpex fue una de las mejores decisiones para nuestra empresa. La solución de outsourcing nos liberó de la gestión del personal y los resultados son impecables."</p>
+        <div class="testimonial__author">
+          <div class="avatar">AL</div>
+          <div>
+            <div class="testimonial__name">Ana L.</div>
+            <div class="testimonial__role">Directora General</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Contact / CTA ─────────────────────────────────────────────────────────── -->
+<section class="section cta-section" id="contacto">
+  <div class="container">
+    <div class="cta-grid">
+      <div class="cta-text">
+        <span class="section-label" style="color:var(--gold);">Contacto</span>
+        <h2>Solicita tu cotización sin costo</h2>
+        <p>Cuéntanos sobre tu espacio y te preparamos una propuesta personalizada en menos de 24 horas. Sin compromisos.</p>
+
+        <div class="contact-info">
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.64A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.9v2.02z"/></svg>
+            </div>
+            <div>
+              <div style="font-size:.75rem;color:rgba(255,255,255,.5);margin-bottom:2px;">Teléfono</div>
+              <a href="tel:5552820886" style="font-weight:600;">55 5282 0886</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div style="font-size:.75rem;color:rgba(255,255,255,.5);margin-bottom:2px;">Email</div>
+              <a href="mailto:contacto@servilimpex.com">contacto@servilimpex.com</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div style="font-size:.75rem;color:rgba(255,255,255,.5);margin-bottom:2px;">Cobertura</div>
+              Ciudad de México y área metropolitana
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            </div>
+            <div>
+              <div style="font-size:.75rem;color:rgba(255,255,255,.5);margin-bottom:2px;">WhatsApp</div>
+              <a href="https://wa.me/525552820886" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3>Cotización Gratis</h3>
+        <p>Completa el formulario y te contactamos en menos de 24 horas.</p>
+        <form action="#" method="post" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">Nombre *</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required autocomplete="given-name" />
+            </div>
+            <div class="form-group">
+              <label for="empresa">Empresa / Condominio</label>
+              <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu empresa" autocomplete="organization" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" placeholder="tu@email.com" required autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label for="telefono">Teléfono</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="55 0000 0000" autocomplete="tel" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="servicio">Servicio de interés</label>
+            <select id="servicio" name="servicio">
+              <option value="">Selecciona un servicio</option>
+              <option value="comparte">Servicio Comparte (Oficinas)</option>
+              <option value="auxiliar">Auxiliar de Limpieza (Condominios)</option>
+              <option value="outsourcing">Clean Outsourcing Solution</option>
+              <option value="conserjeria">Conserjería</option>
+              <option value="profunda">Limpieza Profunda</option>
+              <option value="consultoria">Consultoría en Limpieza</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mensaje">¿Cómo podemos ayudarte?</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos sobre el espacio, frecuencia deseada o cualquier detalle importante..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Solicitar Cotización Gratis
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Footer ────────────────────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="#inicio" class="logo">
+          <img src="logo.png" alt="Servilimpex" class="logo__img" style="height:40px;" />
+        </a>
+        <p>Empresa mexicana de limpieza profesional con más de 15 años de experiencia. Certificados REPSE, comprometidos con la calidad y el medio ambiente.</p>
+        <div class="footer__social">
+          <a href="https://facebook.com" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="https://wa.me/525552820886" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#servicios">Servicio Comparte</a></li>
+          <li><a href="#servicios">Auxiliar de Limpieza</a></li>
+          <li><a href="#servicios">Clean Outsourcing</a></li>
+          <li><a href="#servicios">Conserjería</a></li>
+          <li><a href="#servicios">Limpieza Profunda</a></li>
+          <li><a href="#servicios">Consultoría</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#testimoniales">Testimoniales</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="#contacto">Cotización Gratis</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="tel:5552820886">55 5282 0886</a></li>
+          <li><a href="mailto:contacto@servilimpex.com">contacto@servilimpex.com</a></li>
+          <li><a href="https://wa.me/525552820886" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li style="color:rgba(255,255,255,.5);font-size:.85rem;padding-top:4px;">Ciudad de México, México</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>&copy; 2025 Servilimpex. Todos los derechos reservados.</span>
+      <span style="font-size:.75rem;">REPSE: B3193264-3208-4470-8AF0-4BF6E41D666F</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── WhatsApp FAB ───────────────────────────────────────────────────────────── -->
+<a href="https://wa.me/525552820886" class="whatsapp-fab" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ─── Scripts ────────────────────────────────────────────────────────────────── -->
+<script>
+  // Mobile nav
+  const hamburger = document.getElementById('hamburgerBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  const closeNav  = document.getElementById('closeNav');
+
+  function openNav() {
+    mobileNav.classList.add('open');
+    hamburger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeNavFn() {
+    mobileNav.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  hamburger.addEventListener('click', openNav);
+  closeNav.addEventListener('click', closeNavFn);
+  mobileNav.addEventListener('click', (e) => { if (e.target === mobileNav) closeNavFn(); });
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeNavFn));
+
+  // Keyboard nav
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNavFn(); });
+
+  // Parallax hero
+  (function() {
+    const heroBg = document.getElementById('heroBg');
+    if (!heroBg) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const hero = heroBg.closest('.hero');
+    let ticking = false;
+
+    function update() {
+      const scrollY = window.scrollY;
+      if (scrollY <= hero.offsetHeight + 100) {
+        heroBg.style.transform = 'translateY(' + (scrollY * 0.35) + 'px)';
+      }
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', function() {
+      if (!ticking) { requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+  })();
+
+  // Form submit
+  document.querySelector('form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('.form-submit');
+    btn.textContent = '¡Enviado! Te contactamos pronto.';
+    btn.style.background = '#22c55e';
+    btn.style.borderColor = '#22c55e';
+    btn.disabled = true;
+  });
+</script>
+</body>
+</html>
